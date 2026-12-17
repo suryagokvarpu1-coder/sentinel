@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --panel: #131518;
+  --elevated: #1b1e23;
+  --inset: #0b0c0e;
+  --border: #272a30;
+  --border-soft: #1e2126;
+  --text: #f4f4f5;
+  --text-soft: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #f59e0b;
+  --accent-strong: #d97706;
+  --success: #10b981;
+  --danger: #f43f5e;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background-image:
+    radial-gradient(50rem 34rem at 108% -10%, rgba(245, 158, 11, 0.06), transparent 60%),
+    radial-gradient(42rem 28rem at -10% -6%, rgba(16, 185, 129, 0.045), transparent 58%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fde68a;
+}
+
+*:focus-visible {
+  outline: 2px solid rgba(245, 158, 11, 0.55);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Shared UI primitives — consistent Obsidian + Amber/Emerald UI
+   ============================================================ */
+
+@layer components {
+  .ui-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+  }
+
+  .ui-panel-pad {
+    padding: 20px;
+  }
+
+  .ui-inset {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .ui-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+  }
+
+  .ui-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+
+  .ui-input {
+    width: 100%;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .ui-input::placeholder {
+    color: #52525b;
+  }
+
+  .ui-input:hover {
+    border-color: #3f3f46;
+  }
+
+  .ui-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+  }
+
+  textarea.ui-input {
+    line-height: 1.65;
+    resize: vertical;
+  }
+
+  .ui-input-mono {
+    font-family: var(--mono);
+  }
+
+  .ui-input-icon {
+    padding-left: 32px;
+  }
+
+  .ui-select {
+    cursor: pointer;
+    padding-right: 10px;
+  }
+
+  .ui-code {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: #fcd34d;
+    overflow-x: auto;
+  }
+
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+      filter 0.15s ease, opacity 0.15s ease;
+  }
+
+  .ui-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ui-btn-primary {
+    color: #1c1405;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    box-shadow: 0 10px 22px -12px rgba(245, 158, 11, 0.75);
+  }
+
+  .ui-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .ui-btn-success {
+    color: #ffffff;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.7);
+  }
+
+  .ui-btn-success:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+
+  .ui-btn-secondary {
+    color: #e4e4e7;
+    background: var(--elevated);
+    border-color: var(--border);
+  }
+
+  .ui-btn-secondary:hover:not(:disabled) {
+    background: #22262c;
+    border-color: #3f3f46;
+  }
+
+  .ui-btn-ghost {
+    color: var(--text-soft);
+    background: transparent;
+    border-color: var(--border);
+  }
+
+  .ui-btn-ghost:hover:not(:disabled) {
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.06);
+  }
+
+  .ui-btn-sm {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--elevated);
+    color: #d4d4d8;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ui-badge-success {
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+  }
+
+  .ui-badge-warning {
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.1);
+    color: #fcd34d;
+  }
+
+  .ui-badge-danger {
+    border-color: rgba(244, 63, 94, 0.3);
+    background: rgba(244, 63, 94, 0.1);
+    color: #fda4af;
+  }
+
+  .ui-mono {
+    font-family: var(--mono);
+  }
+
+  .ui-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ui-tab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .ui-tab-active {
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.22s ease-out forwards;
+}
+
+/* Custom sleek dark scrollbar (neutral, no blue cast) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101114;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2e35;
+  border-radius: 4px;
+  border: 2px solid #101114;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f444e;
+}
+
+* {
+  scrollbar-color: #2a2e35 #101114;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
